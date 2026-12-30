@@ -1,0 +1,20 @@
+[package]
+name = "quickmenu"
+version = "0.2.0"
+edition = "2021"
+description = "Small, fast, configurable right-click menu for Windows file managers"
+publish = false
+license = "MIT"
+build = "build.rs"
+include = ["/src", "/tests", "/build.rs", "/quickmenu.manifest", "/menu.sk.txt", "/menu.en.txt"]
+
+[lib]
+name = "quickmenu"
+path = "src/lib.rs"
+
+[[bin]]
+name = "quickmenu"
+path = "src/main.rs"
+
+[dependencies]
+windows.workspace = true

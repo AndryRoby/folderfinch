@@ -1,0 +1,142 @@
+# Right-click menu. The order of the lines is the order in the menu, indentation makes a submenu.
+#
+#   windows a, b, *      items of Windows and of your programs, by their internal name (open, copy) or by text (7-Zip, PDF*);
+#                        a single * stands for everything that is not named anywhere else
+#   > Name | icon | when                  a submenu
+#   Name | icon | command | when          your own item
+#   ---                                   a separator (empty groups and double separators hide themselves)
+#
+# Commands: open <what>, run <program> <arguments>, admin <program> <arguments>, copy <text>,
+#           flag hidden | system | readonly | archive, ownership, host <command for the file manager>
+# Programs start in the folder you are in. File names are never handed to cmd or PowerShell; they can find them in the folder.
+# When: file, folder, one, many or extensions (.dll .ocx); put a space between several conditions.
+# Text may contain {path}, {paths}, {folder}, {name}, {stem}, {ext}, {count}, {created}, {modified}, {accessed}.
+# An icon is a character number of Segoe Fluent Icons (E8C8), or nothing.
+
+theme: system             # light, dark, system
+frequent: 5               # how many of your most used items stand on top, 0 = none
+hide: PreviousVersions, Restore previous versions, PlayTo, Cast to Device*, Play To*
+
+
+menu:
+  windows open
+  windows AShellEdit, Edit with Photos, EditInPaint, Edit with Paint
+  windows *
+  ---
+  > More options | E8A7
+      windows sendto, Send to, Windows.ModernShare, Share, Give access to*, link, Create shortcut, setdesktopwallpaper, rotate90, rotate270, print, Windows.Share*, pintostartscreen, Windows.includeinlibrary, Include in library, format, eject
+  ---
+  > Terminal | E756
+      Command Prompt | E756 | run cmd.exe
+      Windows PowerShell | E756 | run powershell.exe -NoExit
+      Terminal | E756 | run wt.exe -d .
+      ---
+      Command Prompt as administrator | EA18 | admin cmd.exe
+      windows Open in Terminal, Powershell, Open Linux shell here
+  > File manage | F168
+      > Copy path | E8C8
+          Copy ({count}) items | | copy {paths} | many
+          {path} | | copy {path} | one
+          windows openfilelocation, Open file location
+          ---
+          {folder} | | copy {folder}
+          ---
+          {name} | | copy {name} | one
+          {stem} | | copy {stem} | one file
+          {ext} | | copy {ext} | one file
+      windows copyaspath
+      ---
+      Change extension | E8AC | host change-extension | one file
+      > Select | E762
+          All | E8B3 | host select-all
+          Invert | E8E4 | host select-invert
+          None | E8E6 | host select-none
+      Take ownership | EA18 | ownership
+      ---
+      > Show or hide | E7B3
+          Hidden and system files | E7B3 | host hidden-files
+          File name extensions | E8EC | host extensions
+      > File attributes | E946
+          Hidden | | flag hidden
+          System | | flag system
+          Read-only | | flag readonly
+          Archive | | flag archive
+          ---
+          Created {created} | | copy {created} | one
+          Modified {modified} | | copy {modified} | one
+          Accessed {accessed} | | copy {accessed} | one
+      > DLL library | E9F5 | .dll .ocx
+          Register | EA18 | admin regsvr32.exe {path}
+          Unregister | EA18 | admin regsvr32.exe /u {path}
+      Folder options | E713 | open shell:::{6DFD7C5C-2451-11d3-A299-00C04F8EF6AF}
+  ---
+  > Go to | E8AD
+      > Folder | E8B7
+          Windows | | open %WINDIR%
+          Program Files | | open %ProgramFiles%
+          ProgramData | | open %ProgramData%
+          Apps | | open shell:AppsFolder
+          ---
+          Desktop | | open shell:Desktop
+          Downloads | | open shell:Downloads
+          Pictures | | open shell:My Pictures
+          Documents | | open shell:Personal
+          Profile | | open %USERPROFILE%
+          AppData | | open %APPDATA%
+          Temporary files | | open %TEMP%
+      Control Panel | E713 | open shell:ControlPanelFolder
+      Run | E8AD | open shell:::{2559a1f3-21d7-11d4-bdaf-00c04f60b9f0}
+      > Settings | E713
+          System | E7F8 | open ms-settings:
+          Apps | ECAA | open ms-settings:appsfeatures
+          Personalization | E771 | open ms-settings:personalization
+          Network | E968 | open ms-settings:network-status
+          Windows Update | E895 | open ms-settings:windowsupdate
+  ---
+  windows 7-Zip, openas, Open with
+  ---
+  windows *ISO, *PDF*
+  ---
+  windows cut, copy, paste
+  ---
+  windows delete, rename
+  ---
+  windows properties
+
+background:
+  > View | E8A9
+      Icons | F0E2 | host view-icons
+      List | EA37 | host view-list
+      Details | E8FD | host view-details
+      Tiles | E8F0 | host view-tiles
+  > Sort by | E8CB
+      Name | | host sort-name
+      Date modified | | host sort-modified
+      Type | | host sort-type
+      Size | | host sort-size
+  Refresh | E72C | host refresh
+  ---
+  windows *
+  ---
+  > Terminal | E756
+      Command Prompt | E756 | run cmd.exe
+      Windows PowerShell | E756 | run powershell.exe -NoExit
+      Terminal | E756 | run wt.exe -d .
+  > File manage | F168
+      Copy path | E8C8 | copy {path}
+      Select all | E8B3 | host select-all
+      Hidden and system files | E7B3 | host hidden-files
+      File name extensions | E8EC | host extensions
+      Edit this menu | E70F | host edit-menu
+  > Go to | E8AD
+      Desktop | | open shell:Desktop
+      Downloads | | open shell:Downloads
+      Control Panel | E713 | open shell:ControlPanelFolder
+  ---
+  Paste | E77F | host paste
+  windows pastelink
+  ---
+  New folder | E8F4 | host new-folder
+  windows New
+  ---
+  windows properties

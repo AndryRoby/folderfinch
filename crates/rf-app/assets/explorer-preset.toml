@@ -1,0 +1,65 @@
+auto_update = false
+addons_auto_update = false
+run_in_background = false
+directlook_enabled = false
+quick_search = false
+name_index = false
+search_index = true
+theme = "system"
+language = "system"
+backdrop = "mica"
+windows_file_explorer_theme = true
+explorer_metrics = true
+compact_menus = true
+windows_placeholder_icons = true
+toolbar_look = ["sort=both", "view=both", "preview=both", "new=both"]
+toolbar_hidden = ["newfolder", "props", "filter"]
+toolbar_extra = ["settings"]
+startup = "newtab"
+restore_session = false
+new_tab_opens = "home"
+default_view = "details"
+date_format = "system"
+size_column_unit = "kb"
+recent_arrivals = false
+sidebar_explorer = true
+sidebar_tree_follow = false
+sidebar_width = 220.0
+explorer_sidebar_width = 224.0
+sidebar_drive_bars = false
+sidebar_hidden = ["tags", "cloud", "recycle"]
+home_hidden = ["tags"]
+preview_open = false
+git_integration = false
+ide_button = "never"
+tab_terminal_button = false
+tips_off = true
+quick_setup_closed = true
+adaptive_offered = true
+background_offered = true
+live_wallpaper_offered = true
+donate_never = true
+star_asked = true
+show_whats_new = false
+hide_app_name_in_title = true
+dock_enabled = false
+ferry_enabled = false
+hyperdrive_enabled = false
+
+[columns]
+modified = true
+kind = true
+size = true
+created = false
+tags = false
+git = false
+sync = false
+name_width = 256
+widths = [144, 144, 120, 80]
+
+[menu]
+own_menu = true
+
+[keybindings]
+"f3" = "FocusSearch"
+"f4" = "FocusAddress"

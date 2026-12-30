@@ -1,0 +1,141 @@
+# Ponuka na pravé tlačidlo. Poradie riadkov je poradie v ponuke, odsadenie robí podponuku.
+#
+#   windows a, b, *      položky Windowsu a programov: podľa vnútorného mena (open, copy) alebo textu (7-Zip, PDF*);
+#                        samotná * sú všetky, ktoré nie sú menované nikde inde
+#   > Názov | ikona | kedy                podponuka
+#   Názov | ikona | príkaz | kedy         vlastná položka
+#   ---                                   čiara (prázdne skupiny a dvojité čiary sa skryjú samy)
+#
+# Príkazy: otvor <čo>, spusti <program> <argumenty>, správca <program> <argumenty>, kopíruj <text>,
+#          príznak skrytý | systémový | čítanie | archív, vlastníctvo, hostiteľ <príkaz pre správcu súborov>
+# Programy sa spúšťajú v priečinku, kde stojíš. Príkazovému riadku (cmd, PowerShell) sa názvy súborov nedávajú, vie si ich nájsť v priečinku.
+# Kedy: súbor, priečinok, jeden, viac alebo prípony (.dll .ocx); viac podmienok naraz oddeľ medzerou.
+# V texte platí {cesta}, {cesty}, {priecinok}, {nazov}, {meno}, {pripona}, {pocet}, {vytvorene}, {zmenene}, {otvorene}.
+# Ikona je číslo znaku písma Segoe Fluent Icons (E8C8) alebo nič.
+
+vzhľad: systém            # svetlý, tmavý, systém
+najčastejšie: 5           # koľko najpoužívanejších vecí má byť hore, 0 = žiadne
+skry: PreviousVersions, Obnoviť predchádzajúce verzie, PlayTo, Prehrať v zariadení*, Vysielanie do zariadenia*, Pretypovať*
+
+ponuka:
+  windows open
+  windows AShellEdit, Upraviť pomocou Zobrazovača fotografií, EditInPaint, Upraviť v Skicári
+  windows *
+  ---
+  > Ďalšie možnosti | E8A7
+      windows sendto, Odoslať kam, Odoslať, Windows.ModernShare, Zdieľať, Prideliť prístup*, link, Vytvoriť odkaz, setdesktopwallpaper, rotate90, rotate270, print, Windows.Share*, pintostartscreen, Windows.includeinlibrary, Zahrnúť do knižnice, format, eject
+  ---
+  > Terminál | E756
+      Príkazový riadok | E756 | spusti cmd.exe
+      Windows PowerShell | E756 | spusti powershell.exe -NoExit
+      Terminál | E756 | spusti wt.exe -d .
+      ---
+      Príkazový riadok ako správca | EA18 | správca cmd.exe
+      windows Otvoriť v termináli, Open in Terminal, Powershell, Open Linux shell here
+  > File Manage | F168
+      > Kopírovať cestu | E8C8
+          Kopírovať ({pocet}) položiek | | kopíruj {cesty} | viac
+          {cesta} | | kopíruj {cesta} | jeden
+          windows openfilelocation, Otvoriť umiestnenie súboru, Open file location
+          ---
+          {priecinok} | | kopíruj {priecinok}
+          ---
+          {nazov} | | kopíruj {nazov} | jeden
+          {meno} | | kopíruj {meno} | jeden súbor
+          {pripona} | | kopíruj {pripona} | jeden súbor
+      windows copyaspath
+      ---
+      Zmeniť príponu | E8AC | hostiteľ zmen-priponu | jeden súbor
+      > Vybrať | E762
+          Všetko | E8B3 | hostiteľ vyber-vsetko
+          Opačne | E8E4 | hostiteľ vyber-opacne
+          Nič | E8E6 | hostiteľ vyber-nic
+      Prevziať vlastníctvo | EA18 | vlastníctvo
+      ---
+      > Zobraziť alebo skryť | E7B3
+          Systémové súbory | E7B3 | hostiteľ skryte-subory
+          Prípony súborov | E8EC | hostiteľ pripony
+      > Vlastnosti súboru | E946
+          Skrytý | | príznak skrytý
+          Systémový | | príznak systémový
+          Iba na čítanie | | príznak čítanie
+          Archívny | | príznak archív
+          ---
+          Vytvorené {vytvorene} | | kopíruj {vytvorene} | jeden
+          Zmenené {zmenene} | | kopíruj {zmenene} | jeden
+          Otvorené {otvorene} | | kopíruj {otvorene} | jeden
+      > Knižnica DLL | E9F5 | .dll .ocx
+          Zaregistrovať | EA18 | správca regsvr32.exe {cesta}
+          Odregistrovať | EA18 | správca regsvr32.exe /u {cesta}
+      Možnosti priečinka | E713 | otvor shell:::{6DFD7C5C-2451-11d3-A299-00C04F8EF6AF}
+  ---
+  > Prejsť na | E8AD
+      > Priečinok | E8B7
+          Windows | | otvor %WINDIR%
+          Program Files | | otvor %ProgramFiles%
+          ProgramData | | otvor %ProgramData%
+          Aplikácie | | otvor shell:AppsFolder
+          ---
+          Pracovná plocha | | otvor shell:Desktop
+          Stiahnuté súbory | | otvor shell:Downloads
+          Obrázky | | otvor shell:My Pictures
+          Dokumenty | | otvor shell:Personal
+          Profil | | otvor %USERPROFILE%
+          AppData | | otvor %APPDATA%
+          Dočasné | | otvor %TEMP%
+      Ovládací panel | E713 | otvor shell:ControlPanelFolder
+      Spustiť | E8AD | otvor shell:::{2559a1f3-21d7-11d4-bdaf-00c04f60b9f0}
+      > Nastavenia | E713
+          Systém | E7F8 | otvor ms-settings:
+          Aplikácie | ECAA | otvor ms-settings:appsfeatures
+          Prispôsobenie | E771 | otvor ms-settings:personalization
+          Sieť | E968 | otvor ms-settings:network-status
+          Windows Update | E895 | otvor ms-settings:windowsupdate
+  ---
+  windows 7-Zip, openas, Otvoriť v programe
+  ---
+  windows *ISO, *PDF*
+  ---
+  windows cut, copy, paste
+  ---
+  windows delete, rename
+  ---
+  windows properties
+
+pozadie:
+  > Zobraziť | E8A9
+      Ikony | F0E2 | hostiteľ zobraz-ikony
+      Zoznam | EA37 | hostiteľ zobraz-zoznam
+      Podrobnosti | E8FD | hostiteľ zobraz-podrobnosti
+      Dlaždice | E8F0 | hostiteľ zobraz-dlazdice
+  > Zoradiť podľa | E8CB
+      Názov | | hostiteľ zorad-nazov
+      Dátum úpravy | | hostiteľ zorad-datum
+      Typ | | hostiteľ zorad-typ
+      Veľkosť | | hostiteľ zorad-velkost
+  Obnoviť | E72C | hostiteľ obnov
+  ---
+  windows *
+  ---
+  > Terminál | E756
+      Príkazový riadok | E756 | spusti cmd.exe
+      Windows PowerShell | E756 | spusti powershell.exe -NoExit
+      Terminál | E756 | spusti wt.exe -d .
+  > File Manage | F168
+      Kopírovať cestu | E8C8 | kopíruj {cesta}
+      Vybrať všetko | E8B3 | hostiteľ vyber-vsetko
+      Systémové súbory | E7B3 | hostiteľ skryte-subory
+      Prípony súborov | E8EC | hostiteľ pripony
+      Upraviť túto ponuku | E70F | hostiteľ otvor-nastavenie
+  > Prejsť na | E8AD
+      Pracovná plocha | | otvor shell:Desktop
+      Stiahnuté súbory | | otvor shell:Downloads
+      Ovládací panel | E713 | otvor shell:ControlPanelFolder
+  ---
+  Prilepiť | E77F | hostiteľ prilep
+  windows pastelink
+  ---
+  Nový priečinok | E8F4 | hostiteľ novy-priecinok
+  windows Nový, New
+  ---
+  windows properties
