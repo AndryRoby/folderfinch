@@ -40,7 +40,21 @@ pub fn quoted(s: &str) -> String {
     v
 }
 
+/// The full path of a program to run as administrator. A bare name means a program in System32; any other program needs its full path.
+fn system_program(program: &str) -> Option<String> {
+    if program.contains(['\\', '/']) {
+        return std::path::Path::new(program).is_absolute().then(|| program.into());
+    }
+    let name = if program.contains('.') { program.to_string() } else { format!("{program}.exe") };
+    let mut b = [0u16; 260];
+    let n = unsafe { windows::Win32::System::SystemInformation::GetSystemDirectoryW(Some(&mut b)) } as usize;
+    let p = std::path::Path::new(&String::from_utf16_lossy(b.get(..n)?)).join(name);
+    p.is_file().then(|| p.to_string_lossy().into_owned())
+}
+
 fn as_administrator(program: &str, args: &[String], folder: &str) -> Result<(), String> {
+    let Some(program) = system_program(program) else { return Err(format!("{program}: {}", t("na spustenie ako správca treba celú cestu", "a full path is needed to run it as administrator"))) };
+    let program = program.as_str();
     let a = args.iter().map(|x| quoted(x)).collect::<Vec<_>>().join(" ");
     let h = unsafe { ShellExecuteW(None, windows::core::w!("runas"), PCWSTR(w(program).as_ptr()), PCWSTR(w(&a).as_ptr()), PCWSTR(w(folder).as_ptr()), SW_SHOWNORMAL) };
     // a refused administrator prompt is not an error to report
@@ -176,6 +190,17 @@ mod tests {
             let out: Vec<String> = (1..n as usize).map(|i| (*p.add(i)).to_string().unwrap()).collect();
             assert_eq!(out, v);
         }
+    }
+
+    #[test]
+    fn administrator_programs_have_full_paths() {
+        let s = std::env::var("WINDIR").unwrap().to_lowercase() + r"\system32\";
+        for p in ["cmd.exe", "regsvr32.exe", "cmd"] {
+            let r = system_program(p).unwrap().to_lowercase();
+            assert!(r.starts_with(&s) && std::path::Path::new(&r).is_file(), "{r}");
+        }
+        assert_eq!(system_program(r"C:\a b\x.exe").as_deref(), Some(r"C:\a b\x.exe"));
+        assert!(system_program("no-such-program.exe").is_none() && system_program(r".\cmd.exe").is_none() && system_program(r"\cmd.exe").is_none());
     }
 
     #[test]
